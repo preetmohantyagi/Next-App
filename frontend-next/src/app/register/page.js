@@ -1,4 +1,5 @@
 import { AuthLayout } from "@/components/auth/AuthLayout";
+import { AuthRedirect } from "@/components/auth/AuthRedirect";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 
 export const metadata = {
@@ -8,8 +9,10 @@ export const metadata = {
 
 export default function RegisterPage() {
   return (
-    <AuthLayout>
-      <RegisterForm />
-    </AuthLayout>
+    <AuthRedirect>
+      <AuthLayout>
+        <RegisterForm />
+      </AuthLayout>
+    </AuthRedirect>
   );
 }

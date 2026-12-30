@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ExpressApiError } from "./express-api.js";
+import { ExpressApiError, expressApiRequest } from "./express-api.js";
 
 if (typeof window !== "undefined") {
   throw new Error("Authentication proxy helpers can only be used on the server.");
@@ -12,6 +12,44 @@ export function jsonResponse(body, status) {
       "Cache-Control": "no-store",
     },
   });
+}
+
+export function expireAuthCookie(response) {
+  response.cookies.set("accessToken", "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
+  return response;
+}
+
+export async function fetchAuthenticatedUser(cookieHeader) {
+  const result = await expressApiRequest("/api/auth/me", {
+    method: "GET",
+    cookieHeader,
+    forwardCookies: true,
+    cache: "no-store",
+  });
+
+  const upstreamUser = result.data?.data?.user;
+  if (
+    !upstreamUser ||
+    typeof upstreamUser.id !== "string" ||
+    typeof upstreamUser.email !== "string"
+  ) {
+    throw new ExpressApiError({
+      status: 502,
+      code: "INVALID_AUTH_RESPONSE",
+      message: "Authentication service returned an invalid session response.",
+    });
+  }
+
+  return {
+    id: upstreamUser.id,
+    email: upstreamUser.email,
+  };
 }
 
 function configurationError(message) {
