@@ -1,14 +1,21 @@
+import { FeaturesSection } from "@/components/landing/features-section";
+import { FinalCTA } from "@/components/landing/final-cta";
+import { Footer } from "@/components/landing/footer";
+import { HeroSection } from "@/components/landing/hero-section";
+import { HowItWorksSection } from "@/components/landing/how-it-works-section";
+import { Navbar } from "@/components/landing/navbar";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
-      <div className="text-center">
-        <p className="text-sm font-semibold tracking-[0.2em] text-accent">
-          SHOPPILOT
-        </p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight">
-          Frontend foundation is ready.
-        </h1>
-      </div>
-    </main>
+    <>
+      <Navbar />
+      <main>
+        <HeroSection />
+        <FeaturesSection />
+        <HowItWorksSection />
+        <FinalCTA />
+      </main>
+      <Footer />
+    </>
   );
 }

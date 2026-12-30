@@ -13,18 +13,16 @@ export function Button({
   loading = false,
   disabled = false,
   type = "button",
+  href,
   className = "",
   children,
+  tabIndex,
   ...props
 }) {
-  return (
-    <button
-      type={type}
-      className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      {...props}
-    >
+  const isUnavailable = disabled || loading;
+  const classes = `inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ${variants[variant] ?? variants.primary} ${className}`;
+  const content = (
+    <>
       {loading && (
         <span
           aria-hidden="true"
@@ -32,6 +30,33 @@ export function Button({
         />
       )}
       {children}
+    </>
+  );
+
+  if (href !== undefined) {
+    return (
+      <a
+        {...props}
+        href={isUnavailable ? undefined : href}
+        className={classes}
+        aria-busy={loading || undefined}
+        aria-disabled={isUnavailable || undefined}
+        tabIndex={isUnavailable ? -1 : tabIndex}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      {...props}
+      type={type}
+      className={classes}
+      disabled={isUnavailable}
+      aria-busy={loading || undefined}
+    >
+      {content}
     </button>
   );
 }
