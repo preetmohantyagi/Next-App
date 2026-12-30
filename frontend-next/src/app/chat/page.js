@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { ExpressApiError } from "@/lib/server/express-api";
 import { fetchAuthenticatedUser } from "@/lib/server/auth-proxy";
 import { SessionRedirect } from "@/components/auth/SessionRedirect";
+import { ChatWorkspace } from "@/components/chat/ChatWorkspace";
 
 export const metadata = {
   title: "ShopPilot workspace",
@@ -55,9 +56,8 @@ async function ChatPageContent() {
     return <SessionRedirect />;
   }
 
-  let user;
   try {
-    user = await fetchAuthenticatedUser(`accessToken=${accessToken}`);
+    await fetchAuthenticatedUser(`accessToken=${accessToken}`);
   } catch (error) {
     if (error instanceof ExpressApiError && error.status === 401) {
       return <SessionRedirect />;
@@ -65,27 +65,7 @@ async function ChatPageContent() {
     return <SessionUnavailable />;
   }
 
-  return (
-    <main className="min-h-screen bg-background py-16">
-      <Container>
-        <section className="mx-auto max-w-2xl rounded-2xl border border-border bg-surface p-8 shadow-sm">
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
-            You&apos;re signed in
-          </h1>
-          <p className="mt-3 text-text-secondary">Account: {user.email}</p>
-          <p className="mt-5 text-sm leading-6 text-text-secondary">
-            Your ShopPilot chat workspace will be available in a later step.
-          </p>
-          <Link
-            href="/"
-            className="mt-6 inline-flex rounded-lg font-medium text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            Return to ShopPilot
-          </Link>
-        </section>
-      </Container>
-    </main>
-  );
+  return <ChatWorkspace />;
 }
 
 export default function ChatPage() {
