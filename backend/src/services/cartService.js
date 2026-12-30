@@ -332,7 +332,6 @@ const removeCartItem = async (userId, productId) => {
   return updatedCart;
 };
 const clearCart = async (userId) => {
-  c;
   const cart = await Cart.findOne({
     user: userId,
     status: "DRAFT",

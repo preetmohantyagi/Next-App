@@ -34,7 +34,18 @@ async function sendMessageToAI(
       !data ||
       typeof data.reply !== "string" ||
       !data.reply.trim() ||
-      typeof data.intent !== "string"
+      typeof data.intent !== "string" ||
+      typeof data.requires_clarification !== "boolean" ||
+      !Array.isArray(data.trace) ||
+      !data.trace.every((item) => typeof item === "string") ||
+      typeof data.category !== "string" ||
+      !Number.isSafeInteger(data.budget) ||
+      data.budget < 0 ||
+      typeof data.brand !== "string" ||
+      typeof data.use_case !== "string" ||
+      !Array.isArray(data.preferences) ||
+      !data.preferences.every((item) => typeof item === "string") ||
+      typeof data.visual_prompt !== "string"
     ) {
       throw createError(
         502,
@@ -42,7 +53,7 @@ async function sendMessageToAI(
         "AI_INVALID_RESPONSE",
       );
     }
-c
+
     return data;
   } catch (error) {
     if (error.name === "TimeoutError") {
@@ -65,4 +76,3 @@ c
 }
 
 module.exports = { sendMessageToAI };
-;

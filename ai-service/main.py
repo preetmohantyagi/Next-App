@@ -29,23 +29,13 @@ async def root():
 async def chat(request: ShoppingRequest):
     try:
         result = run_agent(
-        request.message,
-        request.conversation_history,
-        request.requirements,
-        request.products
-)
+            request.message,
+            request.conversation_history,
+            request.requirements,
+            request.products,
+        )
 
-        return AgentResponse(
-            reply=result["reply"],
-            intent=result["intent"],
-            requires_clarification=result["requires_clarification"],
-            trace=result["trace"],
-            category=result["category"],
-            budget=result["budget"],
-            brand=result["brand"],
-            use_case=result["use_case"],
-            preferences=result["preferences"],
-            visual_prompt=result.get("visual_prompt", ""),        )
+        return AgentResponse(**result)
 
     except Exception:
         raise HTTPException(

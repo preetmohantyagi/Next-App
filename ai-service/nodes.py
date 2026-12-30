@@ -24,6 +24,7 @@ Return only one category:
 - shopping
 - product_comparison
 - general_question
+- room_visualization
 - other
 
 Return only the category name.
@@ -92,7 +93,6 @@ Existing requirements:
     ]
 
     response = llm.invoke(messages)
-    requirements = json.loads(response.content)
 
     existing = {
         "category": state.get("category", ""),
@@ -102,17 +102,44 @@ Existing requirements:
         "preferences": state.get("preferences", []),
 }
 
+    try:
+        extracted = json.loads(response.content)
+        if not isinstance(extracted, dict):
+            extracted = {}
+    except (json.JSONDecodeError, TypeError):
+        extracted = {}
+
+    category = extracted.get("category")
+    budget = extracted.get("budget")
+    brand = extracted.get("brand")
+    use_case = extracted.get("use_case")
+    preferences = extracted.get("preferences")
+
     requirements = {
-        "category": requirements.get("category") or existing["category"],
-        "budget": requirements.get("budget") or existing["budget"],
-        "brand": requirements.get("brand") or existing["brand"],
-        "use_case": requirements.get("use_case") or existing["use_case"],
+        "category": (
+            category
+            if isinstance(category, str) and category
+            else existing["category"]
+        ),
+        "budget": (
+            budget
+            if isinstance(budget, int) and not isinstance(budget, bool) and budget > 0
+            else existing["budget"]
+        ),
+        "brand": brand if isinstance(brand, str) and brand else existing["brand"],
+        "use_case": (
+            use_case
+            if isinstance(use_case, str) and use_case
+            else existing["use_case"]
+        ),
         "preferences": (
-            requirements.get("preferences")
-            if requirements.get("preferences")
+            preferences
+            if isinstance(preferences, list)
+            and all(isinstance(item, str) for item in preferences)
+            and preferences
             else existing["preferences"]
-    ),
-}
+        ),
+    }
 
     return {
         "category": requirements.get("category", ""),
@@ -177,8 +204,12 @@ Rules:
         if not isinstance(reply, str) or not isinstance(requires_clarification, bool):
             raise ValueError("Invalid AI response format")
 
-    except (json.JSONDecodeError, KeyError, ValueError):
-        reply = response.content
+    except (json.JSONDecodeError, KeyError, TypeError, ValueError):
+        reply = (
+            response.content
+            if isinstance(response.content, str)
+            else str(response.content)
+        )
         requires_clarification = False
 
     return {
