@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
+import { Search, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { useAuth } from "@/hooks/useAuth";
@@ -11,6 +11,7 @@ const links = [
   { href: "#features", label: "Features" },
   { href: "#how-it-works", label: "How It Works" },
   { href: "#about", label: "About" },
+  { href: "/products", label: "Discover products" },
 ];
 
 export function Navbar() {
@@ -53,15 +54,26 @@ export function Navbar() {
             aria-label="Main navigation"
             className="order-3 flex basis-full items-center gap-x-6 gap-y-2 md:order-2 md:basis-auto"
           >
-            {links.map(({ href, label }) => (
-              <a
-                key={href}
-                href={href}
-                className="rounded-md py-1 text-sm font-medium text-text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                {label}
-              </a>
-            ))}
+            {links.map(({ href, label }) =>
+              href.startsWith("/") ? (
+                <Link
+                  key={href}
+                  href={href}
+                  className="rounded-md py-1 text-sm font-medium text-text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <Search className="mr-1 inline" size={14} aria-hidden="true" />
+                  {label}
+                </Link>
+              ) : (
+                <a
+                  key={href}
+                  href={href}
+                  className="rounded-md py-1 text-sm font-medium text-text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {label}
+                </a>
+              ),
+            )}
           </nav>
 
           <div className="order-2 ml-auto flex items-center gap-2 md:order-3">

@@ -1,4 +1,5 @@
-import { Menu, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { Menu, Search, Sparkles } from "lucide-react";
 
 export function ChatHeader({ title, onOpenSidebar, sidebarOpen }) {
   return (
@@ -24,9 +25,18 @@ export function ChatHeader({ title, onOpenSidebar, sidebarOpen }) {
           {title || "Your AI shopping companion"}
         </p>
       </div>
-      <span className="ml-auto hidden rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-success sm:inline-flex">
-        Ready to help
-      </span>
+      <div className="ml-auto flex items-center gap-3">
+        <Link
+          href="/products"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm font-medium text-primary hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-3"
+        >
+          <Search size={16} aria-hidden="true" />
+          <span className="hidden sm:inline">Discover products</span>
+        </Link>
+        <span className="hidden rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-success lg:inline-flex">
+          Ready to help
+        </span>
+      </div>
     </header>
   );
 }

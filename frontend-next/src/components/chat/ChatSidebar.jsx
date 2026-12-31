@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut, Plus, ShoppingBag, X } from "lucide-react";
+import { LogOut, Plus, Search, ShoppingBag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConversationList } from "@/components/chat/ConversationList";
 import { useAuth } from "@/hooks/useAuth";
@@ -85,6 +85,14 @@ export function ChatSidebar({
           {!isCreatingConversation && <Plus size={17} aria-hidden="true" />}
           New chat
         </Button>
+        <Link
+          href="/products"
+          onClick={onClose}
+          className="mt-2 flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-text-secondary hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <Search size={17} aria-hidden="true" />
+          Discover products
+        </Link>
       </div>
 
       <ConversationList

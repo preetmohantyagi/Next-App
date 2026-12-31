@@ -1,4 +1,8 @@
+import { useState } from "react";
 import { Bot, UserRound } from "lucide-react";
+import { ProductDetails } from "@/components/products/ProductDetails";
+import { ProductEmptyState } from "@/components/products/ProductEmptyState";
+import { ProductGrid } from "@/components/products/ProductGrid";
 
 function formatTime(value) {
   if (!value) {
@@ -19,8 +23,10 @@ function formatIntent(intent) {
 }
 
 export function MessageBubble({ message }) {
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const isUser = message.role === "user";
   const trace = Array.isArray(message.trace) ? message.trace : [];
+  const products = Array.isArray(message.products) ? message.products : [];
 
   return (
     <article
@@ -82,7 +88,35 @@ export function MessageBubble({ message }) {
             </ul>
           </details>
         )}
+        {!isUser && products.length > 0 && (
+          <section aria-label="Product recommendations" className="mt-4">
+            <h2 className="mb-3 px-1 text-sm font-semibold text-text-primary">
+              Product recommendations
+            </h2>
+            <ProductGrid
+              products={products}
+              onViewDetails={setSelectedProduct}
+              className="sm:grid-cols-1 lg:grid-cols-1"
+            />
+          </section>
+        )}
+        {!isUser && message.showProductEmptyState && (
+          <div className="mt-4">
+            <ProductEmptyState
+              compact
+              kind="results"
+              title="No product matches yet"
+              description="I couldn’t find matching products for this request. Try adjusting your preferences."
+            />
+          </div>
+        )}
       </div>
+      {selectedProduct && (
+        <ProductDetails
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+        />
+      )}
     </article>
   );
 }

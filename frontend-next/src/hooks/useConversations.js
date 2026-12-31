@@ -9,6 +9,7 @@ import {
   listConversations,
   sendConversationMessage,
 } from "@/services/conversation-api";
+import { attachResponseMetadata } from "@/services/chat-response";
 
 function mapMessages(conversation) {
   return conversation.messages.map((message, index) => ({
@@ -27,28 +28,6 @@ function conversationSummary(conversation) {
     createdAt: conversation.createdAt,
     updatedAt: conversation.updatedAt,
   };
-}
-
-function attachResponseMetadata(messages, result) {
-  const nextMessages = [...messages];
-  const assistantIndex = nextMessages.reduce(
-    (lastIndex, message, index) =>
-      message.role === "assistant" ? index : lastIndex,
-    -1,
-  );
-  if (assistantIndex < 0) {
-    return nextMessages;
-  }
-
-  nextMessages[assistantIndex] = {
-    ...nextMessages[assistantIndex],
-    intent: typeof result.intent === "string" ? result.intent : undefined,
-    requiresClarification: result.requiresClarification === true,
-    trace: Array.isArray(result.trace)
-      ? result.trace
-      : nextMessages[assistantIndex].trace,
-  };
-  return nextMessages;
 }
 
 export function useConversations() {
