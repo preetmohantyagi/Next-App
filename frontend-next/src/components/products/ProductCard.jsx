@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ProductPrice } from "@/components/products/ProductPrice";
 import { productImageUrl } from "@/components/products/product-image";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 
 export function ProductCard({ product, onViewDetails }) {
   const imageUrl = productImageUrl(product.image);
@@ -63,6 +64,7 @@ export function ProductCard({ product, onViewDetails }) {
             Details
           </Button>
         </div>
+        <AddToCartButton product={product} />
       </div>
     </Card>
   );

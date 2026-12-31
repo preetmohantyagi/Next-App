@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Search, ShoppingBag } from "lucide-react";
+import { CartCountLink } from "@/components/cart/CartCountLink";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { useAuth } from "@/hooks/useAuth";
@@ -74,6 +75,7 @@ export function Navbar() {
                 </a>
               ),
             )}
+            <CartCountLink />
           </nav>
 
           <div className="order-2 ml-auto flex items-center gap-2 md:order-3">

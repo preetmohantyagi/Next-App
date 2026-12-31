@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Menu, Search, Sparkles } from "lucide-react";
+import { CartCountLink } from "@/components/cart/CartCountLink";
 
 export function ChatHeader({ title, onOpenSidebar, sidebarOpen }) {
   return (
@@ -33,6 +34,7 @@ export function ChatHeader({ title, onOpenSidebar, sidebarOpen }) {
           <Search size={16} aria-hidden="true" />
           <span className="hidden sm:inline">Discover products</span>
         </Link>
+        <CartCountLink className="px-2 sm:px-3" />
         <span className="hidden rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-success lg:inline-flex">
           Ready to help
         </span>

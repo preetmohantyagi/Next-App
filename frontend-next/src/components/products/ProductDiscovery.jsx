@@ -7,6 +7,7 @@ import { ProductDetails } from "@/components/products/ProductDetails";
 import { ProductEmptyState } from "@/components/products/ProductEmptyState";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { ProductSearch } from "@/components/products/ProductSearch";
+import { CartCountLink } from "@/components/cart/CartCountLink";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { searchProducts } from "@/services/product-api";
@@ -56,10 +57,13 @@ export function ProductDiscovery() {
               </span>
               ShopPilot
             </Link>
-            <Button href="/chat" variant="outline">
-              <ArrowLeft size={16} aria-hidden="true" />
-              Go to chat
-            </Button>
+            <div className="flex items-center gap-2">
+              <CartCountLink />
+              <Button href="/chat" variant="outline">
+                <ArrowLeft size={16} aria-hidden="true" />
+                Go to chat
+              </Button>
+            </div>
           </header>
 
           <section aria-labelledby="products-heading">

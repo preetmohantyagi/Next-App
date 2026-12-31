@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogOut, Plus, Search, ShoppingBag, X } from "lucide-react";
+import { CartCountLink } from "@/components/cart/CartCountLink";
 import { Button } from "@/components/ui/button";
 import { ConversationList } from "@/components/chat/ConversationList";
 import { useAuth } from "@/hooks/useAuth";
@@ -93,6 +94,7 @@ export function ChatSidebar({
           <Search size={17} aria-hidden="true" />
           Discover products
         </Link>
+        <CartCountLink className="mt-1 w-full justify-start px-3" />
       </div>
 
       <ConversationList
