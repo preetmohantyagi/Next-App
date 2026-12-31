@@ -102,8 +102,8 @@ export function HeroSection() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button href="#assistant-preview">
-              Start Shopping
+            <Button href="/products">
+              Discover products
               <ArrowRight size={16} aria-hidden="true" />
             </Button>
             <Button href="#how-it-works" variant="outline">
@@ -111,7 +111,8 @@ export function HeroSection() {
             </Button>
           </div>
           <p className="mt-4 text-xs text-text-secondary">
-            Preview only — shopping actions are not connected yet.
+            Product listings use sample catalog data. Cart approval does not
+            place an order.
           </p>
         </div>
 

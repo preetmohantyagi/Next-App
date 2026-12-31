@@ -80,7 +80,8 @@ export function BudgetOptimizer({
       <p className="mt-3 text-xs leading-5 text-text-secondary">
         Optimization immediately replaces the current draft&apos;s products and
         quantities with the backend result. Review the updated cart before
-        approving; optimization does not purchase anything.
+        approving; optimization does not purchase anything. The optimizer uses
+        the current sample product catalog.
       </p>
       {statusMessage && (
         <p role="status" aria-live="polite" className="mt-3 text-sm text-success">

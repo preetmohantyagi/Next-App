@@ -110,6 +110,17 @@ export function MessageBubble({ message }) {
             />
           </div>
         )}
+        {!isUser && products.length > 0 && (
+          <p className="mt-2 px-1 text-xs leading-5 text-text-secondary">
+            Recommendations use the current sample product catalog and may not
+            be available after reloading this conversation.
+          </p>
+        )}
+        {!isUser && message.intent === "room_visualization" && (
+          <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
+            Room visualization is not available in this frontend yet.
+          </p>
+        )}
       </div>
       {selectedProduct && (
         <ProductDetails

@@ -25,14 +25,15 @@ export function FinalCTA() {
             Make your next search a smarter one.
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-300">
-            See how a more considered shopping experience could feel.
+            Browse the sample catalog, then use chat and a draft cart to
+            explore products against your budget.
           </p>
-          <Button href="#assistant-preview" className="mt-7">
-            Start Shopping
+          <Button href="/products" className="mt-7">
+            Discover products
             <ArrowRight size={16} aria-hidden="true" />
           </Button>
           <p className="mt-4 text-xs text-slate-400">
-            This preview is visual only; shopping features aren’t connected.
+            Cart approval changes its status only; it is not a purchase.
           </p>
         </div>
       </Container>

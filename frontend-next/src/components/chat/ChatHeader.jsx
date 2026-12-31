@@ -29,6 +29,7 @@ export function ChatHeader({ title, onOpenSidebar, sidebarOpen }) {
       <div className="ml-auto flex items-center gap-3">
         <Link
           href="/products"
+          aria-label="Discover products"
           className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm font-medium text-primary hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-3"
         >
           <Search size={16} aria-hidden="true" />

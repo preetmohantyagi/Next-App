@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
+import { useDialogFocus } from "@/components/ui/useDialogFocus";
 
 export function CartApprovalDialog({
   open,
@@ -12,22 +13,12 @@ export function CartApprovalDialog({
 }) {
   const titleId = useId();
   const cancelButtonRef = useRef(null);
-
-  useEffect(() => {
-    if (!open) {
-      return undefined;
-    }
-
-    cancelButtonRef.current?.focus();
-    function handleKeyDown(event) {
-      if (event.key === "Escape" && !isLoading) {
-        onCancel();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isLoading, onCancel, open]);
+  const dialogRef = useDialogFocus({
+    open,
+    onClose: onCancel,
+    initialFocusRef: cancelButtonRef,
+    canClose: !isLoading,
+  });
 
   if (!open) {
     return null;
@@ -36,9 +27,11 @@ export function CartApprovalDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
       <section
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        tabIndex={-1}
         className="w-full max-w-md rounded-2xl bg-surface p-6 shadow-xl"
       >
         <h2 id={titleId} className="text-lg font-semibold text-text-primary">

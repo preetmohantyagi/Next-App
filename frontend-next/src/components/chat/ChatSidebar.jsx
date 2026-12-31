@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogOut, Plus, Search, ShoppingBag, X } from "lucide-react";
@@ -8,6 +8,7 @@ import { CartCountLink } from "@/components/cart/CartCountLink";
 import { Button } from "@/components/ui/button";
 import { ConversationList } from "@/components/chat/ConversationList";
 import { useAuth } from "@/hooks/useAuth";
+import { useDialogFocus } from "@/components/ui/useDialogFocus";
 
 export function ChatSidebar({
   open,
@@ -24,6 +25,12 @@ export function ChatSidebar({
 }) {
   const router = useRouter();
   const { user, logout } = useAuth();
+  const closeButtonRef = useRef(null);
+  const sidebarRef = useDialogFocus({
+    open,
+    onClose,
+    initialFocusRef: closeButtonRef,
+  });
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
 
@@ -50,8 +57,12 @@ export function ChatSidebar({
 
   return (
     <aside
+      ref={sidebarRef}
       id="chat-sidebar"
-      aria-label="Chat sidebar"
+      role={open ? "dialog" : undefined}
+      aria-modal={open ? true : undefined}
+      aria-label={open ? "Conversation navigation" : "Chat sidebar"}
+      tabIndex={open ? -1 : undefined}
       className={`${sidebarPosition} shrink-0 flex-col border-r border-border bg-surface`}
     >
       <div className="flex min-h-[4.5rem] items-center justify-between border-b border-border px-4">
@@ -66,6 +77,7 @@ export function ChatSidebar({
           ShopPilot
         </Link>
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Close conversation history"

@@ -16,7 +16,7 @@ const links = [
 ];
 
 export function Navbar() {
-  const { user, isLoading, logout } = useAuth();
+  const { user, isLoading, authError, logout } = useAuth();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
 
@@ -53,7 +53,7 @@ export function Navbar() {
 
           <nav
             aria-label="Main navigation"
-            className="order-3 flex basis-full items-center gap-x-6 gap-y-2 md:order-2 md:basis-auto"
+            className="order-3 flex basis-full flex-wrap items-center gap-x-4 gap-y-2 md:order-2 md:basis-auto md:flex-nowrap md:gap-x-6"
           >
             {links.map(({ href, label }) =>
               href.startsWith("/") ? (
@@ -128,6 +128,14 @@ export function Navbar() {
               className="order-4 basis-full text-right text-sm text-error"
             >
               {logoutError}
+            </p>
+          )}
+          {authError && !isLoading && !user && (
+            <p
+              role="alert"
+              className="order-5 basis-full text-right text-sm text-error"
+            >
+              {authError}
             </p>
           )}
         </div>

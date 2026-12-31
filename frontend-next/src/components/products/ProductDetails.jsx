@@ -1,28 +1,22 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useId, useRef } from "react";
 import { ImageOff, X } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ProductPrice } from "@/components/products/ProductPrice";
 import { productImageUrl } from "@/components/products/product-image";
+import { useDialogFocus } from "@/components/ui/useDialogFocus";
 
 export function ProductDetails({ product, onClose }) {
   const closeButtonRef = useRef(null);
   const titleId = useId();
+  const dialogRef = useDialogFocus({
+    open: Boolean(product),
+    onClose,
+    initialFocusRef: closeButtonRef,
+  });
   const imageUrl = productImageUrl(product?.image);
-
-  useEffect(() => {
-    closeButtonRef.current?.focus();
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
 
   if (!product) {
     return null;
@@ -38,9 +32,11 @@ export function ProductDetails({ product, onClose }) {
       }}
     >
       <section
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        tabIndex={-1}
         className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-surface shadow-xl"
       >
         <header className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">

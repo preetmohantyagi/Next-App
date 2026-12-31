@@ -15,7 +15,6 @@ export function LoginForm() {
   const [values, setValues] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submissionInProgress = useRef(false);
@@ -152,29 +151,6 @@ export function LoginForm() {
           onToggle={() => setPasswordVisible((visible) => !visible)}
           error={errors.password}
         />
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <label
-            htmlFor="remember-me"
-            className="inline-flex cursor-pointer items-center gap-2 text-sm text-text-secondary"
-          >
-            <input
-              id="remember-me"
-              name="rememberMe"
-              type="checkbox"
-              checked={rememberMe}
-              onChange={(event) => setRememberMe(event.target.checked)}
-              className="size-4 rounded border-border accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            />
-            Remember me
-          </label>
-          <a
-            href="#forgot-password"
-            className="rounded-md text-sm font-medium text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            Forgot password?
-          </a>
-        </div>
 
         <Button type="submit" loading={isSubmitting} className="w-full">
           Log in
