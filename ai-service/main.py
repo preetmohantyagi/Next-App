@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from middleware import verify_internal_key
 from schemas import ShoppingRequest, AgentResponse
 from agent import run_agent
@@ -27,18 +27,12 @@ async def root():
 
 @app.post("/chat", response_model=AgentResponse)
 async def chat(request: ShoppingRequest):
-    try:
-        result = run_agent(
-            request.message,
-            request.conversation_history,
-            request.requirements,
-            request.products,
-        )
+    result = run_agent(
+        request.message,
+        request.conversation_history,
+        request.requirements,
+        request.products,
+        request.phase,
+    )
 
-        return AgentResponse(**result)
-
-    except Exception:
-        raise HTTPException(
-            status_code=500,
-            detail="AI service failed to process the request"
-        )
+    return AgentResponse(**result)

@@ -187,7 +187,13 @@ Rules:
 - Never invent product names, prices, ratings, or specifications.
 - If the product list is empty, clearly tell the user that no matching products were found.
 - Use product information exactly as provided.
-- Consider the user's budget and preferences when recommending products.
+- Treat the budget as the total for the requested set, not a separate limit for each item.
+- For requests with multiple product categories, recommend at most one item per category
+  and ensure the sum of their prices does not exceed the budget.
+- If the full requested set does not fit the budget, recommend the best partial set that
+  does fit and clearly identify any requested categories left out.
+- Do not say that no products were found when relevant products are present in the list.
+- Consider the user's preferences when recommending products.
 """),
         *get_conversation_messages(state),
         HumanMessage(content=state["user_message"])

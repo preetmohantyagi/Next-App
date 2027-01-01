@@ -8,6 +8,7 @@ async function sendMessageToAI(
   conversationHistory = [],
   requirements = {},
   products = [],
+  phase = "complete",
 ) {
   try {
     const response = await fetch(`${AI_SERVICE_URL}/chat`, {
@@ -21,14 +22,19 @@ async function sendMessageToAI(
         conversation_history: conversationHistory,
         requirements,
         products,
+        phase,
       }),
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(60000),
     });
 
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
-      throw createError(502, "AI service request failed", "AI_SERVICE_ERROR");
+      throw createError(
+        502,
+        `AI service request failed with HTTP ${response.status}`,
+        "AI_SERVICE_ERROR",
+      );
     }
     if (
       !data ||

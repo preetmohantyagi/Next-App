@@ -1,9 +1,10 @@
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import Literal, Optional
 
 
 class ShoppingRequest(BaseModel):
     message: str = Field(..., min_length=1)
+    phase: Literal["complete", "respond"] = "complete"
     conversation_id: Optional[str] = None
     conversation_history: list[dict] = Field(default_factory=list)
     requirements: dict = Field(default_factory=dict)

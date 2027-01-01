@@ -76,7 +76,7 @@ if (!cart) {
       },
     },
     {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     },
   );
@@ -163,7 +163,7 @@ const updateCartItemQuantity = async (userId, productId, quantity) => {
       },
     },
     {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     },
   );
@@ -223,7 +223,7 @@ const optimizeUserCart = async (userId, budgetMinor, preferences = []) => {
       },
     },
     {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     },
   );
@@ -265,7 +265,7 @@ const approveUserCart = async (userId) => {
       $inc: { version: 1 },
     },
     {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     },
   );
@@ -316,7 +316,7 @@ const removeCartItem = async (userId, productId) => {
       },
     },
     {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     },
   );
@@ -356,7 +356,7 @@ const clearCart = async (userId) => {
       },
     },
     {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     },
   );

@@ -63,7 +63,12 @@ Requests must originate from the configured frontend URL.
 |---|---|---|---|
 | GET | `/api/products/search` | Search available products | No |
 
-Product search currently returns sample products from the mock provider.
+Product search returns 1,040 deterministic demo products from the mock provider:
+800 everyday electronics and 240 furniture items. Search supports product names,
+descriptions, specific categories (such as `laptop`), aliases (such as `CPU` or
+`ergonomic chair`), and broad departments (`electronics` or `furniture`). Multi-item
+queries return up to two candidates for each requested product type. Prices are
+sample INR values, not retailer listings.
 
 ### Shopping Cart
 

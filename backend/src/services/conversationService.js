@@ -53,11 +53,17 @@ const sendMessage = async (conversationId, userId, message) => {
     visualPrompt = aiResponse.visual_prompt || "";
   }
 
+const requestedCategories = productService.getRequestedCategories(message);
+const categoryContext =
+  requestedCategories.length > 0
+    ? requestedCategories.join(", ")
+    : aiResponse.category || requirements.category || "";
+
 if (
   ["shopping", "product_comparison"].includes(aiResponse.intent) &&
-  !aiResponse.requires_clarification
+  (!aiResponse.requires_clarification || requestedCategories.length > 0)
 ) {
-  const category = aiResponse.category || requirements.category || "";
+  const category = categoryContext;
   const brand = aiResponse.brand || requirements.brand || "";
   const budget =
     aiResponse.budget > 0
@@ -68,6 +74,7 @@ if (
   products = await productService.searchProducts({
     query: message,
     category,
+    brand,
   });
 
   // Filter by brand and budget
@@ -104,12 +111,18 @@ if (
       category,
       budget,
       brand,
+      intent: aiResponse.intent,
+      trace: aiResponse.trace.filter(
+        (step) => step !== "AI response generated",
+      ),
       use_case: aiResponse.use_case || requirements.use_case || "",
       preferences:
         aiResponse.preferences || requirements.preferences || [],
     },
     products,
+    "respond",
   );
+  visualPrompt = finalResponse.visual_prompt || visualPrompt;
 }
 
 
@@ -117,7 +130,7 @@ if (
 
 const nextAgentState = {
   ...requirements,
-  category: aiResponse.category || requirements.category || "",
+  category: categoryContext,
   budget:
     aiResponse.budget > 0
       ? aiResponse.budget
@@ -162,7 +175,7 @@ const nextAgentState = {
       },
       $inc: { __v: 1 },
     },
-    { new: true },
+    { returnDocument: "after" },
   );
 
   if (!updatedConversation) {

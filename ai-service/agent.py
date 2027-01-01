@@ -1,4 +1,5 @@
 from graph import agent
+from nodes import generate_response, prepare_visual_prompt
 
 
 def run_agent(
@@ -6,6 +7,7 @@ def run_agent(
     conversation_history: list = None,
     requirements: dict = None,
     products: list = None,
+    phase: str = "complete",
 ) -> dict:
     requirements = requirements or {}
     initial_state = {
@@ -13,10 +15,10 @@ def run_agent(
         "conversation_history": conversation_history or [],
         "products": products or [],
         "reply": "",
-        "intent": "",
         "requires_clarification": False,
-        "trace": [],
+        "trace": requirements.get("trace", []) if phase == "respond" else [],
         "visual_prompt": "",
+        "intent": requirements.get("intent", ""),
         "category": requirements.get("category", ""),
         "budget": requirements.get("budget", 0),
         "brand": requirements.get("brand", ""),
@@ -24,7 +26,12 @@ def run_agent(
         "preferences": requirements.get("preferences", []),
     }
 
-    result = agent.invoke(initial_state)
+    if phase == "respond":
+        result = {**initial_state, **generate_response(initial_state)}
+        if result["intent"] == "room_visualization":
+            result.update(prepare_visual_prompt(result))
+    else:
+        result = agent.invoke(initial_state)
 
     return {
         "reply": result["reply"],
